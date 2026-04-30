@@ -6,6 +6,9 @@ import java.util.Random;
 
 public class GameEngine {
     private static final int GRID_SIZE = 8;
+    private static final int CELL_SIZE = 90;
+    private static final int STREET_WIDTH = 25;
+    private static final int TOTAL_CELL_SIZE = CELL_SIZE + STREET_WIDTH;
     private static final Random random = new Random();
     
     private Building[][] cityGrid;
@@ -30,6 +33,24 @@ public class GameEngine {
             for (int j = 0; j < GRID_SIZE; j++) {
                 cityGrid[i][j] = null;
             }
+        }
+        
+        // 添加默认建筑：住宅、商店、发电站各一个
+        addInitialBuilding(2, 2, new ResidentialBuilding());
+        addInitialBuilding(2, 5, new ShopBuilding());
+        addInitialBuilding(5, 3, new PowerStationBuilding());
+        
+        // 更新资源
+        updateResources();
+        
+        // 添加初始人物
+        addNewPeople(15);
+    }
+    
+    private void addInitialBuilding(int row, int col, Building building) {
+        if (row >= 0 && row < GRID_SIZE && col >= 0 && col < GRID_SIZE) {
+            cityGrid[row][col] = building;
+            addEvent("初始建筑：" + building.getName() + " 在位置 (" + (row + 1) + "," + (col + 1) + ")");
         }
     }
 
@@ -161,9 +182,8 @@ public class GameEngine {
 
     private void addNewPeople(int count) {
         for (int i = 0; i < count && people.size() < maxPeople; i++) {
-            // 找到一个空的位置（街道上）
-            int startX = random.nextInt(GRID_SIZE * 80);
-            int startY = random.nextInt(GRID_SIZE * 80);
+            int startX = random.nextInt(GRID_SIZE * TOTAL_CELL_SIZE + STREET_WIDTH);
+            int startY = random.nextInt(GRID_SIZE * TOTAL_CELL_SIZE + STREET_WIDTH);
             Person person = new Person(startX, startY);
             people.add(person);
         }
@@ -199,14 +219,18 @@ public class GameEngine {
                     
                     if (targetRow >= 0) {
                         // 设置目标为建筑附近的街道
-                        int targetX = targetCol * 80 + 40 + random.nextInt(20) - 10;
-                        int targetY = targetRow * 80 + 40 + random.nextInt(20) - 10;
+                        int targetX = targetCol * TOTAL_CELL_SIZE + 
+                                      STREET_WIDTH + CELL_SIZE / 2 + 
+                                      random.nextInt(30) - 15;
+                        int targetY = targetRow * TOTAL_CELL_SIZE + 
+                                      STREET_WIDTH + CELL_SIZE / 2 + 
+                                      random.nextInt(30) - 15;
                         person.setTarget(targetX, targetY);
                     }
                 } else {
                     // 随机在街道上行走
-                    int targetX = random.nextInt(GRID_SIZE * 80);
-                    int targetY = random.nextInt(GRID_SIZE * 80);
+                    int targetX = random.nextInt(GRID_SIZE * TOTAL_CELL_SIZE + STREET_WIDTH);
+                    int targetY = random.nextInt(GRID_SIZE * TOTAL_CELL_SIZE + STREET_WIDTH);
                     person.setTarget(targetX, targetY);
                 }
             }
@@ -220,15 +244,17 @@ public class GameEngine {
                     for (int j = 0; j < GRID_SIZE; j++) {
                         Building building = cityGrid[i][j];
                         if (building != null) {
-                            int buildingX = j * 80 + 40;
-                            int buildingY = i * 80 + 40;
+                            int buildingX = j * TOTAL_CELL_SIZE + 
+                                          STREET_WIDTH + CELL_SIZE / 2;
+                            int buildingY = i * TOTAL_CELL_SIZE + 
+                                          STREET_WIDTH + CELL_SIZE / 2;
                             double distance = Math.sqrt(
                                 Math.pow(person.getExactX() - buildingX, 2) + 
                                 Math.pow(person.getExactY() - buildingY, 2)
                             );
                             
                             // 如果距离建筑很近，有概率进入
-                            if (distance < 30 && random.nextDouble() < 0.2) {
+                            if (distance < 60 && random.nextDouble() < 0.25) {
                                 // 住宅或商店可以进入
                                 if (building instanceof ResidentialBuilding || 
                                     building instanceof ShopBuilding) {

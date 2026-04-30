@@ -8,7 +8,7 @@ public class Resources {
     private int incomePerTurn;
 
     public Resources() {
-        this.money = 1000;
+        this.money = 5000;
         this.population = 0;
         this.powerProduction = 0;
         this.powerConsumption = 0;

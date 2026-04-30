@@ -51,7 +51,7 @@ public class CityBuilderGUI extends JFrame {
     private void initializeUI() {
         setTitle("🏙️ 城市建设模拟游戏");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1100, 750);
+        setSize(1400, 950);
         setLayout(new BorderLayout(10, 10));
 
         // 顶部资源面板
@@ -144,7 +144,7 @@ public class CityBuilderGUI extends JFrame {
             new Font("微软雅黑", Font.BOLD, 14),
             new Color(60, 179, 113)
         ));
-        leftPanel.setPreferredSize(new Dimension(200, 0));
+        leftPanel.setPreferredSize(new Dimension(250, 0));
         leftPanel.setBackground(new Color(245, 255, 250));
 
         buildingButtons = new JButton[3];
@@ -245,7 +245,7 @@ public class CityBuilderGUI extends JFrame {
             new Font("微软雅黑", Font.BOLD, 14),
             new Color(255, 165, 0)
         ));
-        rightPanel.setPreferredSize(new Dimension(220, 0));
+        rightPanel.setPreferredSize(new Dimension(280, 0));
         rightPanel.setBackground(new Color(255, 250, 240));
 
         eventLogArea = new JTextArea();
