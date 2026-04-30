@@ -72,7 +72,21 @@ public class Resources {
     }
 
     public boolean hasEnoughPower() {
+        if (powerProduction == 0 && powerConsumption == 0) {
+            return true;
+        }
         return getNetPower() >= 0;
+    }
+
+    public boolean canBuildWithPower(Building building) {
+        if (building instanceof PowerStationBuilding) {
+            return true;
+        }
+        if (powerProduction == 0 && powerConsumption == 0) {
+            return true;
+        }
+        int newPowerConsumption = powerConsumption + building.getPowerConsumption();
+        return powerProduction >= newPowerConsumption;
     }
 
     @Override
